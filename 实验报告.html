@@ -56,8 +56,8 @@ P(E = 1 | D = d)  = (N_{d,E=1} + α) / (N_d + 2α)</code></pre>
 python python-lab/run.py --case 156 --hide E_123 --html reports/missing.html
 python python-lab/run.py --case 156 --hide E_123 E_181 E_97 E_77 --compare --html reports/strategy.html
 python python-lab/run.py --data full --case 156 --evaluate --html reports/evaluation-full.html
-python python-lab/run.py --evaluate --export-model web/model.json --html reports/report.html
-python -m http.server 8000 --directory web</code></pre>
+python python-lab/run.py --evaluate --export-model docs/model.json --html reports/report.html
+python -m http.server 8000 --directory docs</code></pre>
 <h3>5.2 关键结果</h3>
 <p>在课程子集（4000 / 1000）上：</p>
 <table><thead><tr><th>模型</th><th>测试准确率</th></tr></thead><tbody><tr><td>贝叶斯网络</td><td><strong>97.8%</strong></td></tr><tr><td>预剪枝决策树（深度 4，min_leaf 8）</td><td>85.8%</td></tr><tr><td>未设预剪枝限制的决策树</td><td>96.5%</td></tr></tbody></table>

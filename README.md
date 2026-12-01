@@ -18,7 +18,7 @@ disease-diagnosis-lab/
 │   └── run.py              # 命令行入口：报告、评估、Web 模型导出
 ├── tools/
 │   └── build_subset.py     # 从官方完整 CSV 重新抽取子集
-├── web/
+├── docs/
 │   ├── index.html          # 升级版交互演示（无外部依赖）
 │   ├── style.css
 │   ├── app.js
@@ -51,14 +51,14 @@ python python-lab/run.py --case 156 --hide E_123 E_181 E_97 E_77 --compare --htm
 python python-lab/run.py --data full --case 156 --evaluate --html reports/evaluation-full.html
 
 # 5. 重新导出 Web 演示需要的模型
-python python-lab/run.py --evaluate --export-model web/model.json --html reports/report.html
-python python-lab/run.py --data full --evaluate --export-model web/model-full.json
+python python-lab/run.py --evaluate --export-model docs/model.json --html reports/report.html
+python python-lab/run.py --data full --evaluate --export-model docs/model-full.json
 ```
 
 打开交互演示（需要用 HTTP 服务，浏览器不允许 `file://` 下的 fetch）：
 
 ```bash
-python -m http.server 8000 --directory web
+python -m http.server 8000 --directory docs
 # 浏览器打开 http://localhost:8000/
 ```
 
