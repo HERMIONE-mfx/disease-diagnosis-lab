@@ -142,7 +142,7 @@ table{{border-collapse:collapse;width:100%;font-size:13px}} td,th{{padding:6px 9
 
 
 def build_model_export(train, test, features, labels, network, tree, meta,
-                       baseline_tree=None, evaluation=None):
+                       baseline_tree=None, evaluation=None, featured=None):
     """导出 Web 演示需要的紧凑模型：先验、似然表、树、规则、病例与评估。"""
     cases = []
     indices = [156] + list(range(0, 12))
@@ -157,6 +157,8 @@ def build_model_export(train, test, features, labels, network, tree, meta,
             "evidence": {key: row["x"][key] for key in features},
             "age": row["x"]["age"], "sex": row["x"]["sex"], "label": row["label"],
         })
+    if featured is not None:
+        cases.insert(0, featured)
 
     def tree_payload(node):
         return {
@@ -222,6 +224,8 @@ def main():
     parser.add_argument("--html", type=Path, help="输出 HTML 报告")
     parser.add_argument("--json", type=Path, help="输出 JSON 结果")
     parser.add_argument("--export-model", type=Path, help="导出 Web 演示模型")
+    parser.add_argument("--featured-case", type=int, default=None,
+                        help="把测试集某行作为重点病例加入 Web 病例列表")
     args = parser.parse_args()
 
     dataset_name = "data/ddxplus.js" if args.data == "course" else "data/ddxplus-full.js"
@@ -291,12 +295,23 @@ def main():
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    featured = None
+    if args.featured_case is not None:
+        if not 0 <= args.featured_case < len(test):
+            parser.error(f"重点病例行号须为 0–{len(test) - 1}")
+        row = test[args.featured_case]
+        featured = {
+            "id": f"featured-{args.featured_case}",
+            "sourceId": row["id"],
+            "evidence": {key: row["x"][key] for key in binary_features},
+            "age": row["x"]["age"], "sex": row["x"]["sex"], "label": row["label"],
+        }
     if args.export_model:
         export = build_model_export(
             train, test, binary_features, labels, network, tree,
             {"alpha": args.alpha, "criterion": args.criterion,
              "max_depth": args.depth, "min_leaf": args.min_leaf, "dataset": dataset_name},
-            baseline_tree=baseline, evaluation=result.get("evaluation"),
+            baseline_tree=baseline, evaluation=result.get("evaluation"), featured=featured,
         )
         args.export_model.parent.mkdir(parents=True, exist_ok=True)
         args.export_model.write_text(json.dumps(export, ensure_ascii=False), encoding="utf-8")

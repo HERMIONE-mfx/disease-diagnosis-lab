@@ -17,7 +17,9 @@ disease-diagnosis-lab/
 │   ├── tree.py             # 熵、信息增益、ID3/C4.5/基尼、预测回退、规则提取
 │   └── run.py              # 命令行入口：报告、评估、Web 模型导出
 ├── tools/
-│   └── build_subset.py     # 从官方完整 CSV 重新抽取子集
+│   ├── build_subset.py     # 从官方完整 CSV 重新抽取子集
+│   ├── case_study.py       # 为重点病例生成逐步知识推导页面
+│   └── md_to_html.py       # 把实验报告转成内嵌图片的单文件 HTML
 ├── docs/
 │   ├── index.html          # 升级版交互演示（无外部依赖）
 │   ├── style.css
@@ -50,9 +52,12 @@ python python-lab/run.py --case 156 --hide E_123 E_181 E_97 E_77 --compare --htm
 # 4. 在完整 raw 抽取的更大子集上评估
 python python-lab/run.py --data full --case 156 --evaluate --html reports/evaluation-full.html
 
-# 5. 重新导出 Web 演示需要的模型
+# 5. 重新导出 Web 演示需要的模型（完整数据集版把 test-279 作为重点病例置顶）
 python python-lab/run.py --evaluate --export-model docs/model.json --html reports/report.html
-python python-lab/run.py --data full --evaluate --export-model docs/model-full.json
+python python-lab/run.py --data full --featured-case 279 --evaluate --export-model docs/model-full.json
+
+# 6. 为重点病例生成逐步知识推导页面
+python tools/case_study.py --index 279 --out reports/case-study-279.html
 ```
 
 打开交互演示（需要用 HTTP 服务，浏览器不允许 `file://` 下的 fetch）：
@@ -70,7 +75,7 @@ python -m http.server 8000 --directory docs
 - **变量消元**：`restrict → multiply → sum_out`，未观测变量被求和掉，所以「没有咳嗽（0）」与「没问过咳嗽（省略）」结果不同。返回归一化分母 Z 与逐步中间因子，便于报告展示。
 - **决策树**：ID3 信息增益递归建树，预剪枝要求每个分支至少 `min_leaf` 个样本；预测遇到缺失或未见取值时回退到当前节点多数类；遍历叶子得到 IF–THEN 规则及覆盖率。
 - **对照实验**：枚举法与变量消元给出完全相同的精确后验；似然加权在固定证据下按证据似然加权采样，结果接近但有随机误差。
-- **升级点**：相对教程代码，增加了 C4.5 增益率与基尼下降选项、三种推理策略对照、完整 raw 数据抽取脚本、双数据集 Web 演示、证据贡献解释与混淆矩阵可视化。
+- **升级点**：相对教程代码，增加了 C4.5 增益率与基尼下降选项、三种推理策略对照、完整 raw 数据抽取脚本、双数据集 Web 演示、证据贡献解释、混淆矩阵可视化，以及来自完整数据集的重点病例 `test-279` 逐步推导页面（`reports/case-study-279.html`）。该病例中贝叶斯网络判对（上呼吸道感染 59.83%），决策树因路径只用 4 个特征而误判为过敏性鼻窦炎（叶内置信度 77.8%）。
 
 ## 结果（课程子集 4000 / 1000）
 

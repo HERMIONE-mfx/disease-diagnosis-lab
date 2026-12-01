@@ -53,6 +53,8 @@ select {
 .case-btn { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 8px 4px; cursor: pointer; text-align: center; font: inherit; font-size: 12px; transition: .15s; }
 .case-btn:hover { border-color: var(--blue); }
 .case-btn.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.case-btn.featured { border-color: var(--amber); background: var(--amber-soft); }
+.case-btn.featured em { display: block; font-style: normal; font-size: 9px; color: var(--amber); }
 .case-btn b { display: block; font-size: 12px; }
 .case-btn small { color: var(--muted); font-size: 10px; }
 .case-meta { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }

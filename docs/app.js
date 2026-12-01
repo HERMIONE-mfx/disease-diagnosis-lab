@@ -57,8 +57,9 @@ function buildCaseList() {
   data.cases.forEach((c, i) => {
     const positive = data.featureOrder.filter((f) => c.evidence[f] === 1).length;
     const btn = document.createElement("button");
-    btn.className = "case-btn";
-    btn.innerHTML = `<b>${c.id}</b><small>${c.age} · ${c.sex} · ${positive} 项阳性</small>`;
+    btn.className = "case-btn" + (c.id.startsWith("featured") ? " featured" : "");
+    const tag = c.sourceId ? `<em>重点 · ${c.sourceId}</em>` : "";
+    btn.innerHTML = `<b>${c.id}</b><small>${c.age} · ${c.sex} · ${positive} 项阳性</small>${tag}`;
     btn.onclick = () => loadCase(i);
     box.appendChild(btn);
   });

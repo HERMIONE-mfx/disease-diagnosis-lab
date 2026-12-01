@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>重点病例知识推导 · test-279</title>
+<style>
+:root{--ink:#18233d;--muted:#64748b;--line:#dfe5f0;--bg:#f5f7fb;--blue:#2f6fed;--amber:#d97706;--green:#0f9d6e}
+*{box-sizing:border-box}body{font:14px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px 14px}
+main{max-width:1080px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 34px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+h3{font-size:15px;margin:18px 0 6px}p{margin:8px 0}.lead{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:10px 0}th,td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+th:first-child,td:first-child{text-align:left}th{background:#eef2f9}
+tr.positive td{background:#e8efff}tr.winner td{background:#e6f7f0;font-weight:700}
+.tag{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;background:#e8efff;color:var(--blue);margin-right:6px}
+.tag.green{background:#e6f7f0;color:var(--green)}.tag.amber{background:#fff3e0;color:var(--amber)}
+.box{background:var(--bg);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;margin:12px 0}
+.box.warn{border-left-color:var(--amber)}
+code{background:#eef2f9;padding:1px 4px;border-radius:4px}
+.bar{height:9px;background:#edf1f8;border-radius:5px;overflow:hidden;display:inline-block;width:90px;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--blue)}
+</style></head><body><main>
+<h1>重点病例知识推导 · test-279</h1>
+<p class="lead">数据来源：群文件完整 DDXPlus 的官方 test.csv（经 <code>tools/build_subset.py</code> 抽取，10000 / 2500 子集）。
+本病例与教程的 test-156 完全不同。</p>
+<p><span class="tag green">金标准 上呼吸道感染</span>
+<span class="tag">贝叶斯 Top-1 上呼吸道感染 · 59.83%</span>
+<span class="tag amber">决策树 过敏性鼻窦炎 · 叶内置信度 77.8%</span></p>
+<p>65+ · 女 · 阳性证据：鼻塞/流涕=是、咳嗽=是、多汗=是；其余 13 项均为已观测的“否”。</p>
+
+<h2>1. 已知：先验与条件概率表</h2>
+<p>该子集按疾病等量抽样，所以五种疾病的先验都是 0.2。贝叶斯网络只从训练集估计 <code>P(证据 | 疾病)</code>，下表为本案 16 项证据对应的条件概率（列按疾病顺序）。</p>
+<table><thead><tr><th>疾病</th><th>上呼吸道感染</th><th>支气管炎</th><th>肺炎</th><th>流感</th><th>过敏性鼻窦炎</th></tr></thead><tbody><tr class=""><td>上呼吸道感染</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td></tr><tr class=""><td>支气管炎</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td></tr><tr class=""><td>肺炎</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td></tr><tr class=""><td>流感</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td></tr><tr class=""><td>过敏性鼻窦炎</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td><td>0.2000</td></tr></tbody></table>
+<h3>16 项证据的条件概率 P(证据取值 | 疾病)</h3>
+<table><thead><tr><th>证据</th><th>上呼吸道感染</th><th>支气管炎</th><th>肺炎</th><th>流感</th><th>过敏性鼻窦炎</th></tr></thead><tbody><tr class="positive"><td>鼻塞/流涕</td><td>0.8017</td><td>0.4695</td><td>0.4041</td><td>0.6643</td><td>0.8846</td></tr><tr class=""><td>咽痛</td><td>0.2163</td><td>0.5005</td><td>0.9995</td><td>0.4535</td><td>0.9995</td></tr><tr class="positive"><td>咳嗽</td><td>0.6823</td><td>0.8631</td><td>0.8282</td><td>0.8232</td><td>0.6863</td></tr><tr class=""><td>咳痰</td><td>0.5969</td><td>0.2053</td><td>0.1369</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>呼吸困难</td><td>0.9995</td><td>0.4481</td><td>0.3092</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>寒战</td><td>0.9995</td><td>0.9995</td><td>0.3092</td><td>0.3342</td><td>0.9995</td></tr><tr class="positive"><td>多汗</td><td>0.6349</td><td>0.0005</td><td>0.0005</td><td>0.6698</td><td>0.0005</td></tr><tr class=""><td>肌肉酸痛</td><td>0.4021</td><td>0.9995</td><td>0.3067</td><td>0.3102</td><td>0.9995</td></tr><tr class=""><td>食欲下降</td><td>0.9995</td><td>0.9995</td><td>0.3412</td><td>0.3916</td><td>0.9995</td></tr><tr class=""><td>乏力</td><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.2283</td><td>0.9995</td></tr><tr class=""><td>夜间加重</td><td>0.9995</td><td>0.4216</td><td>0.4141</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>喘鸣</td><td>0.9995</td><td>0.4436</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>吸烟</td><td>0.4321</td><td>0.4161</td><td>0.3616</td><td>0.2512</td><td>0.9995</td></tr><tr class=""><td>COPD 史</td><td>0.9995</td><td>0.2163</td><td>0.2662</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>二手烟</td><td>0.3881</td><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr><tr class=""><td>接触史</td><td>0.3397</td><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr></tbody></table>
+<p class="lead">高亮行 = 本案中为“是”的证据。注意：很多“否”的证据本身也携带很强的区分信息，例如 COPD 史 = 否 会大幅降低支气管炎/肺炎的概率。</p>
+
+<h2>2. 逐步推理：证据如何改变后验</h2>
+<p>按每项证据的信息贡献从大到小依次加入，观察后验分布的变化。表中显示每个疾病在当前证据下的后验概率。</p>
+<table><thead><tr><th>推理步骤</th><th>已加入证据数</th><th>上呼吸道感染</th><th>支气管炎</th><th>肺炎</th><th>流感</th><th>过敏性鼻窦炎</th></tr></thead><tbody><tr class=""><td>先验（无证据）</td><td>已加入 0 项</td><td>20.0%</td><td>20.0%</td><td>20.0%</td><td>20.0%</td><td>20.0%</td></tr><tr class=""><td>1. 加入 多汗（是）</td><td>已加入 0 项</td><td>48.6%</td><td>0.0%</td><td>0.0%</td><td>51.3%</td><td>0.0%</td></tr><tr class=""><td>2. 加入 COPD 史（否）</td><td>已加入 1 项</td><td>48.6%</td><td>0.0%</td><td>0.0%</td><td>51.3%</td><td>0.0%</td></tr><tr class=""><td>3. 加入 寒战（否）</td><td>已加入 2 项</td><td>73.9%</td><td>0.0%</td><td>0.0%</td><td>26.1%</td><td>0.1%</td></tr><tr class=""><td>4. 加入 食欲下降（否）</td><td>已加入 3 项</td><td>87.8%</td><td>0.0%</td><td>0.0%</td><td>12.1%</td><td>0.1%</td></tr><tr class=""><td>5. 加入 呼吸困难（否）</td><td>已加入 4 项</td><td>87.8%</td><td>0.0%</td><td>0.0%</td><td>12.1%</td><td>0.1%</td></tr><tr class=""><td>6. 加入 夜间加重（否）</td><td>已加入 5 项</td><td>87.8%</td><td>0.0%</td><td>0.0%</td><td>12.1%</td><td>0.1%</td></tr><tr class=""><td>7. 加入 鼻塞/流涕（是）</td><td>已加入 6 项</td><td>89.7%</td><td>0.0%</td><td>0.0%</td><td>10.3%</td><td>0.1%</td></tr><tr class=""><td>8. 加入 乏力（否）</td><td>已加入 7 项</td><td>97.4%</td><td>0.0%</td><td>0.0%</td><td>2.5%</td><td>0.1%</td></tr><tr class=""><td>9. 加入 喘鸣（否）</td><td>已加入 8 项</td><td>97.4%</td><td>0.0%</td><td>0.0%</td><td>2.5%</td><td>0.1%</td></tr><tr class=""><td>10. 加入 咳痰（否）</td><td>已加入 9 项</td><td>95.7%</td><td>0.0%</td><td>0.0%</td><td>4.2%</td><td>0.1%</td></tr><tr class=""><td>11. 加入 咳嗽（是）</td><td>已加入 10 项</td><td>94.8%</td><td>0.0%</td><td>0.0%</td><td>5.0%</td><td>0.1%</td></tr><tr class=""><td>12. 加入 吸烟（否）</td><td>已加入 11 项</td><td>96.7%</td><td>0.0%</td><td>0.0%</td><td>3.0%</td><td>0.3%</td></tr><tr class=""><td>13. 加入 肌肉酸痛（否）</td><td>已加入 12 项</td><td>96.9%</td><td>0.0%</td><td>0.0%</td><td>2.3%</td><td>0.8%</td></tr><tr class=""><td>14. 加入 二手烟（否）</td><td>已加入 13 项</td><td>92.4%</td><td>0.0%</td><td>0.0%</td><td>5.6%</td><td>2.0%</td></tr><tr class=""><td>15. 加入 接触史（否）</td><td>已加入 14 项</td><td>80.4%</td><td>0.0%</td><td>0.0%</td><td>14.4%</td><td>5.1%</td></tr><tr class=""><td>16. 加入 咽痛（否）</td><td>已加入 15 项</td><td>59.8%</td><td>0.0%</td><td>0.0%</td><td>22.5%</td><td>17.6%</td></tr></tbody></table>
+<div class="box">关键点：先验是均匀的 (0.2, 0.2, 0.2, 0.2, 0.2)；每加入一项证据，就按 <code>P(e|d)</code> 给各疾病乘一个权重，最后归一化。
+“否”的证据同样参与乘法，因此本案 13 项阴性证据把支气管炎和肺炎几乎压到 0。</div>
+
+<h2>3. 最终结果：未归一化权重与后验</h2>
+<table><thead><tr><th>疾病</th><th>先验 P(d)</th><th>∏ P(e|d) 后的权重</th><th>后验 P(d|e)</th><th>概率条</th></tr></thead><tbody><tr class="winner"><td>上呼吸道感染</td><td>0.2000</td><td>0.000204646</td><td>59.8338%</td><td><span class="bar"><i style="width:59.8%"></i></span></td></tr><tr class=""><td>支气管炎</td><td>0.2000</td><td>3.12715e-08</td><td>0.0091%</td><td><span class="bar"><i style="width:0.0%"></i></span></td></tr><tr class=""><td>肺炎</td><td>0.2000</td><td>1.82018e-09</td><td>0.0005%</td><td><span class="bar"><i style="width:0.0%"></i></span></td></tr><tr class=""><td>流感</td><td>0.2000</td><td>7.70861e-05</td><td>22.5382%</td><td><span class="bar"><i style="width:22.5%"></i></span></td></tr><tr class=""><td>过敏性鼻窦炎</td><td>0.2000</td><td>6.0259e-05</td><td>17.6184%</td><td><span class="bar"><i style="width:17.6%"></i></span></td></tr></tbody></table>
+<p>归一化分母 Z = 0.000342024；变量消元记录共 0 步（本案 16 项证据全部观测，隐藏变量数为 0）。</p>
+
+<h2>4. 哪项证据最关键的？</h2>
+<p>贡献定义为 <code>log P(e|Top-1) − log Σ_d P(d)·P(e|d)</code>，正值表示这项证据支持 Top-1 疾病。</p>
+<table><thead><tr><th>证据</th><th>取值</th><th>贡献 (log)</th><th>似然比</th></tr></thead><tbody><tr class=""><td>多汗</td><td>是</td><td>+0.888</td><td>2.43×</td></tr><tr class=""><td>COPD 史</td><td>否</td><td>+0.362</td><td>1.44×</td></tr><tr class=""><td>寒战</td><td>否</td><td>+0.316</td><td>1.37×</td></tr><tr class=""><td>食欲下降</td><td>否</td><td>+0.292</td><td>1.34×</td></tr><tr class=""><td>呼吸困难</td><td>否</td><td>+0.286</td><td>1.33×</td></tr><tr class=""><td>夜间加重</td><td>否</td><td>+0.265</td><td>1.30×</td></tr><tr class=""><td>鼻塞/流涕</td><td>是</td><td>+0.218</td><td>1.24×</td></tr><tr class=""><td>乏力</td><td>否</td><td>+0.168</td><td>1.18×</td></tr><tr class=""><td>喘鸣</td><td>否</td><td>+0.118</td><td>1.13×</td></tr><tr class=""><td>咳痰</td><td>否</td><td>+0.016</td><td>1.02×</td></tr><tr class=""><td>咳嗽</td><td>是</td><td>-0.129</td><td>0.88×</td></tr><tr class=""><td>吸烟</td><td>否</td><td>-0.130</td><td>0.88×</td></tr><tr class=""><td>肌肉酸痛</td><td>否</td><td>-0.406</td><td>0.67×</td></tr><tr class=""><td>二手烟</td><td>否</td><td>-0.815</td><td>0.44×</td></tr><tr class=""><td>接触史</td><td>否</td><td>-0.938</td><td>0.39×</td></tr><tr class=""><td>咽痛</td><td>否</td><td>-1.075</td><td>0.34×</td></tr></tbody></table>
+
+<h2>5. 决策树为什么判成别的病？</h2>
+<p>树规模：17 节点 / 9 叶 / 深度 4。本案走的是一条完全“正常”的路径，没有任何缺失回退：</p>
+<table><thead><tr><th>步骤</th><th>检查特征</th><th>取值</th><th>动作</th></tr></thead><tbody><tr class=""><td>1</td><td>COPD 史</td><td>否</td><td>进入子节点</td></tr><tr class=""><td>2</td><td>乏力</td><td>否</td><td>进入子节点</td></tr><tr class=""><td>3</td><td>咽痛</td><td>否</td><td>进入子节点</td></tr><tr class=""><td>4</td><td>咳痰</td><td>否</td><td>进入子节点</td></tr></tbody></table>
+<p>到达叶子时，该节点覆盖 2570 条训练样本，类别分布为：</p>
+<table><thead><tr><th>疾病</th><th>样本数</th></tr></thead><tbody><tr class=""><td>过敏性鼻窦炎</td><td>2000</td></tr><tr class=""><td>肺炎</td><td>77</td></tr><tr class=""><td>上呼吸道感染</td><td>245</td></tr><tr class=""><td>流感</td><td>199</td></tr><tr class=""><td>支气管炎</td><td>49</td></tr></tbody></table>
+<div class="box warn">决策树只看这条路径上的 4 个特征（COPD 史、乏力、咽痛、咳痰），其余 12 项证据在到达叶子后都被丢弃。该叶子中过敏性鼻窦炎样本占 77.8%，于是树给出高置信度的错误结论。贝叶斯网络则把全部 16 项证据都乘进似然，最终更接近金标准。</div>
+
+<h2>6. 结论</h2>
+<p>本例说明：在证据多而分散的情况下，决策树的路径解释性很强，但一条路径只用到少数特征；朴素贝叶斯网络虽然假设条件独立，却能利用所有证据做加权累积。
+两者不一致时，比单一模型的准确率数字更值得分析。教学用途，不构成医疗建议。</p>
+</main></body></html>
