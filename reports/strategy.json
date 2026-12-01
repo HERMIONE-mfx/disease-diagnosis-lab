@@ -1,0 +1,547 @@
+{
+  "notice": "仅用于教学，不构成医疗建议或临床决策依据。",
+  "case": "test-156",
+  "gold": "urti",
+  "dataset": "data/ddxplus.js",
+  "alpha": 1.0,
+  "criterion": "id3",
+  "max_depth": 4,
+  "min_leaf": 8,
+  "evidence": {
+    "E_201": 0,
+    "E_66": 0,
+    "E_94": 0,
+    "E_50": 1,
+    "E_144": 1,
+    "E_161": 0,
+    "E_88": 0,
+    "E_219": 0,
+    "E_214": 0,
+    "E_79": 0,
+    "E_222": 1,
+    "E_41": 1,
+    "age": "18–39",
+    "sex": "男"
+  },
+  "prior": [
+    [
+      "urti",
+      0.2
+    ],
+    [
+      "bron",
+      0.2
+    ],
+    [
+      "pneu",
+      0.2
+    ],
+    [
+      "flu",
+      0.2
+    ],
+    [
+      "sinu",
+      0.2
+    ]
+  ],
+  "posterior": [
+    [
+      "urti",
+      0.9999999572215283
+    ],
+    [
+      "flu",
+      4.268656367551688e-08
+    ],
+    [
+      "pneu",
+      5.691301356030974e-11
+    ],
+    [
+      "sinu",
+      3.455988954054103e-11
+    ],
+    [
+      "bron",
+      4.3507366941260517e-13
+    ]
+  ],
+  "normalizer": 0.004460797914882871,
+  "elimination": [
+    {
+      "variable": "E_181",
+      "input_scopes": [
+        [
+          "Disease",
+          "E_181"
+        ]
+      ],
+      "product_rows": 10,
+      "result_scope": [
+        "Disease"
+      ],
+      "result": [
+        {
+          "values": [
+            "urti"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "bron"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "pneu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "flu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "sinu"
+          ],
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "variable": "E_97",
+      "input_scopes": [
+        [
+          "Disease",
+          "E_97"
+        ]
+      ],
+      "product_rows": 10,
+      "result_scope": [
+        "Disease"
+      ],
+      "result": [
+        {
+          "values": [
+            "urti"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "bron"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "pneu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "flu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "sinu"
+          ],
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "variable": "E_77",
+      "input_scopes": [
+        [
+          "Disease",
+          "E_77"
+        ]
+      ],
+      "product_rows": 10,
+      "result_scope": [
+        "Disease"
+      ],
+      "result": [
+        {
+          "values": [
+            "urti"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "bron"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "pneu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "flu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "sinu"
+          ],
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "variable": "E_123",
+      "input_scopes": [
+        [
+          "Disease",
+          "E_123"
+        ]
+      ],
+      "product_rows": 10,
+      "result_scope": [
+        "Disease"
+      ],
+      "result": [
+        {
+          "values": [
+            "urti"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "bron"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "pneu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "flu"
+          ],
+          "weight": 1.0
+        },
+        {
+          "values": [
+            "sinu"
+          ],
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "prediction": {
+    "label": "bron",
+    "path": [
+      {
+        "feature": "E_123",
+        "value": null,
+        "fallback": true
+      }
+    ],
+    "counts": {
+      "urti": 800,
+      "flu": 800,
+      "sinu": 800,
+      "bron": 800,
+      "pneu": 800
+    },
+    "n": 4000,
+    "confidence": 0.2,
+    "fallback": true
+  },
+  "tree_size": {
+    "nodes": 17,
+    "leaves": 9,
+    "depth": 4
+  },
+  "rules": [
+    {
+      "conditions": [
+        [
+          "E_123",
+          0
+        ],
+        [
+          "E_88",
+          0
+        ],
+        [
+          "E_97",
+          1
+        ],
+        [
+          "E_94",
+          0
+        ]
+      ],
+      "label": "urti",
+      "n": 729,
+      "confidence": 0.8491083676268861
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          0
+        ],
+        [
+          "E_88",
+          0
+        ],
+        [
+          "E_97",
+          1
+        ],
+        [
+          "E_94",
+          1
+        ]
+      ],
+      "label": "flu",
+      "n": 79,
+      "confidence": 1.0
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          0
+        ],
+        [
+          "E_88",
+          0
+        ],
+        [
+          "E_97",
+          0
+        ],
+        [
+          "E_144",
+          0
+        ]
+      ],
+      "label": "sinu",
+      "n": 1021,
+      "confidence": 0.7835455435847208
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          0
+        ],
+        [
+          "E_88",
+          0
+        ],
+        [
+          "E_97",
+          0
+        ],
+        [
+          "E_144",
+          1
+        ]
+      ],
+      "label": "pneu",
+      "n": 326,
+      "confidence": 0.48773006134969327
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          0
+        ],
+        [
+          "E_88",
+          1
+        ]
+      ],
+      "label": "flu",
+      "n": 619,
+      "confidence": 1.0
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          1
+        ],
+        [
+          "E_144",
+          0
+        ],
+        [
+          "E_94",
+          0
+        ],
+        [
+          "E_161",
+          0
+        ]
+      ],
+      "label": "bron",
+      "n": 651,
+      "confidence": 0.9815668202764977
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          1
+        ],
+        [
+          "E_144",
+          0
+        ],
+        [
+          "E_94",
+          0
+        ],
+        [
+          "E_161",
+          1
+        ]
+      ],
+      "label": "pneu",
+      "n": 31,
+      "confidence": 1.0
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          1
+        ],
+        [
+          "E_144",
+          0
+        ],
+        [
+          "E_94",
+          1
+        ]
+      ],
+      "label": "pneu",
+      "n": 111,
+      "confidence": 1.0
+    },
+    {
+      "conditions": [
+        [
+          "E_123",
+          1
+        ],
+        [
+          "E_144",
+          1
+        ]
+      ],
+      "label": "pneu",
+      "n": 433,
+      "confidence": 1.0
+    }
+  ],
+  "comparison": {
+    "变量消元（精确）": [
+      [
+        [
+          "urti",
+          0.9999999572215283
+        ],
+        [
+          "flu",
+          4.268656367551688e-08
+        ],
+        [
+          "pneu",
+          5.691301356030974e-11
+        ],
+        [
+          "sinu",
+          3.455988954054103e-11
+        ],
+        [
+          "bron",
+          4.3507366941260517e-13
+        ]
+      ],
+      0.004460797914882871,
+      "4 次消元 / 峰值 10 行"
+    ],
+    "枚举法（精确）": [
+      [
+        [
+          "urti",
+          0.9999999572215283
+        ],
+        [
+          "flu",
+          4.268656367551688e-08
+        ],
+        [
+          "pneu",
+          5.6913013560309705e-11
+        ],
+        [
+          "sinu",
+          3.4559889540541026e-11
+        ],
+        [
+          "bron",
+          4.3507366941260517e-13
+        ]
+      ],
+      0.004460797914882871,
+      "枚举 4 个隐藏变量"
+    ],
+    "似然加权（近似）": [
+      [
+        [
+          "urti",
+          0.9999999585331764
+        ],
+        [
+          "flu",
+          4.1374935617846386e-08
+        ],
+        [
+          "pneu",
+          5.698410158604331e-11
+        ],
+        [
+          "sinu",
+          3.4456287618587975e-11
+        ],
+        [
+          "bron",
+          4.4757266374995245e-13
+        ]
+      ],
+      89.28287014927254,
+      "20000 个样本，seed=7"
+    ]
+  }
+}

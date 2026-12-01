@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>疾病诊断 · 知识表达工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">KNOWLEDGE REPRESENTATION &amp; REASONING · LAB 4</p>
+      <h1>疾病诊断 · 知识表达工作台</h1>
+      <p class="subtitle">同一份病例，看概率如何更新、规则如何抵达结论。</p>
+    </div>
+    <div class="hero-right">
+      <div class="stat"><b id="statNodes">17</b><span>网络节点</span></div>
+      <div class="stat"><b id="statHidden">0</b><span>待消元变量</span></div>
+      <div class="stat"><b id="statEvidence">16</b><span>已观测证据</span></div>
+    </div>
+  </header>
+
+  <p class="notice" id="notice">仅用于教学，不构成医疗建议或临床决策依据。</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel">
+        <div class="panel-head"><span class="step">01</span><h2>选择病例与模型</h2></div>
+        <div class="row-controls">
+          <label>数据集
+            <select id="datasetSelect">
+              <option value="model.json">课程子集 · 4000 / 1000</option>
+              <option value="model-full.json">完整抽取 · 10000 / 2500</option>
+            </select>
+          </label>
+          <label>决策树
+            <select id="modelSelect">
+              <option value="default">ID3 · 预剪枝 深度4 / min_leaf8</option>
+              <option value="unpruned">ID3 · 无预剪枝限制</option>
+            </select>
+          </label>
+        </div>
+        <div class="case-list" id="caseList"></div>
+        <div class="case-meta">
+          <span id="caseMeta">加载中…</span>
+          <button class="link-btn" id="revealBtn">揭晓金标准</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step">02</span><h2>编辑症状与风险因素</h2>
+          <span class="hint" id="evidenceCount">16 / 16</span></div>
+        <p class="tip">是 = 已观测存在，否 = 已观测不存在，不知道 = 未观测。点击切换。</p>
+        <div class="evidence-grid" id="evidenceGrid"></div>
+        <div class="row-controls bottom">
+          <label>年龄<select id="ageSelect"></select></label>
+          <label>性别<select id="sexSelect">
+            <option value="女">女</option><option value="男">男</option><option value="未知">未知</option>
+          </select></label>
+        </div>
+        <div class="btn-row">
+          <button id="clearBtn" class="btn ghost">全部设为不知道</button>
+          <button id="fullBtn" class="btn ghost">恢复完整证据</button>
+          <button id="hideBtn" class="btn ghost">随机隐藏 4 项</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step">03</span><h2>证据贡献</h2>
+          <span class="hint">对 Top-1 疾病最有信息量的证据</span></div>
+        <div id="contributionList" class="contrib"></div>
+        <p class="formula">贡献 = log P(证据 | Top-1) − log Σ<sub>d</sub> P(d)·P(证据 | d)</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel output">
+        <div class="panel-head"><span class="step accent">04</span><h2>疾病后验分布</h2>
+          <span class="hint" id="inferTime">精确推理</span></div>
+        <div class="winner"><span>贝叶斯 Top-1</span><b id="bnTop">—</b></div>
+        <div id="posteriorBars" class="bars"></div>
+        <p class="legend"><span class="tick-demo"></span>红线 = 训练先验（未看证据）· 蓝条 = 当前后验</p>
+        <div class="math-row">
+          <span>归一化分母 Z = <b id="zValue">—</b></span>
+          <span>待消元变量 = <b id="hiddenCount">—</b></span>
+        </div>
+      </section>
+
+      <section class="panel tree-panel">
+        <div class="panel-head"><span class="step amber">05</span><h2>决策树判定路径</h2>
+          <span class="hint" id="treeSize">—</span></div>
+        <ol id="treePath" class="path"></ol>
+        <div class="verdict">
+          <div><span>决策树预测</span><b id="treeTop">—</b></div>
+          <div><span>叶内多数类占比</span><b id="treeConf">—</b></div>
+          <div><span>金标准</span><b id="goldLabel">点击揭晓</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step">06</span><h2>留出集评估</h2>
+          <span class="hint">测试标签不参与训练</span></div>
+        <div class="eval-cards" id="evalCards"></div>
+        <details><summary>查看混淆矩阵（贝叶斯网络）</summary>
+          <div id="matrixWrap"></div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step">07</span><h2>规则与导出</h2></div>
+        <details><summary>查看全部 IF–THEN 规则</summary>
+          <ul id="ruleList" class="rules"></ul>
+        </details>
+        <button id="exportBtn" class="btn primary">导出当前实验 JSON</button>
+      </section>
+    </div>
+  </div>
+  <footer>贝叶斯网络：变量消元精确推理 · 决策树：ID3 信息增益 + 预剪枝 · 数据：DDXPlus 呼吸道子集</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
