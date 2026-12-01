@@ -1,5 +1,7 @@
-"""把实验报告 Markdown 转成便于浏览器查看的单文件 HTML（相对图片路径保持不变）。"""
+"""把实验报告 Markdown 转成单文件 HTML（本地图片以 base64 内嵌，任何环境都能显示）。"""
+import base64
 import html
+import mimetypes
 import re
 import sys
 from pathlib import Path
@@ -13,7 +15,7 @@ def inline(text):
     return text
 
 
-def convert(md):
+def convert(md, base_dir=None):
     lines = md.splitlines()
     out = []
     i = 0
@@ -44,7 +46,14 @@ def convert(md):
         m = re.match(r"^!\[([^]]*)\]\(([^)]+)\)$", line.strip())
         if m:
             alt, src = m.group(1), m.group(2)
-            out.append(f'<figure><img src="{html.escape(src)}" alt="{html.escape(alt)}">'
+            image_path = Path(src)
+            if not image_path.is_absolute():
+                image_path = (base_dir or Path.cwd()) / image_path
+            if image_path.exists():
+                mime = mimetypes.guess_type(image_path)[0] or "image/png"
+                encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
+                src = f"data:{mime};base64,{encoded}"
+            out.append(f'<figure><img src="{src}" alt="{html.escape(alt)}">'
                        f"<figcaption>{inline(alt)}</figcaption></figure>")
             i += 1
             continue
@@ -108,7 +117,7 @@ a{color:var(--blue)}li{margin:4px 0}
 def main():
     src = Path(sys.argv[1])
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_suffix(".html")
-    body = convert(src.read_text(encoding="utf-8"))
+    body = convert(src.read_text(encoding="utf-8"), base_dir=src.parent)
     dst.write_text(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
