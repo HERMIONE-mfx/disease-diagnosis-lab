@@ -89,6 +89,10 @@ python -m http.server 8000 --directory web
 - 完整子集：由群文件 `ddxplus-raw.zip` 的 `train.csv` / `test.csv` 通过 `tools/build_subset.py` 按固定种子抽取，与课程子集格式一致
 - 由于类别经过等量抽样，类别先验不能解释为真实发病率。
 
+## 在线演示
+
+https://hermione-mfx.github.io/disease-diagnosis-lab/
+
 ## GitHub
 
 https://github.com/HERMIONE-mfx/disease-diagnosis-lab
